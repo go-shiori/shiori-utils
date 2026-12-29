@@ -27,7 +27,7 @@ func migrateBookmarkContentsFTS4toFTS5(db *sqlx.DB) error {
 		FROM sqlite_master
 		WHERE type = 'table' AND name = 'bookmark_content' AND sql LIKE '%USING fts4%'`)
 	if row.Err() != nil {
-		return fmt.Errorf("error during query to check bookmarks_content table: %s", row.Err())
+		return fmt.Errorf("error during query to check bookmark_content table: %s", row.Err())
 	}
 
 	var stmt string
@@ -60,13 +60,13 @@ func migrateBookmarkContentsFTS4toFTS5(db *sqlx.DB) error {
 	tx.MustExec(`DROP TABLE bookmark_content`)
 
 	// Rename old table to keep the data
-	log.Debug().Msg("Renaming new table to it's correct name")
+	log.Debug().Msg("Renaming new table to its correct name")
 	tx.MustExec(`ALTER TABLE bookmark_content_fts5 RENAME TO bookmark_content`)
 
 	// Commit
 	log.Debug().Msg("Committing")
 	if err := tx.Commit(); err != nil {
-		return fmt.Errorf("error commiting migration 0001: %s", err)
+		return fmt.Errorf("error committing migration 0001: %s", err)
 	}
 
 	return nil
@@ -114,7 +114,7 @@ func cleanSchemaMigrations(db *sqlx.DB) error {
 func main() {
 	log.Logger = log.Output(zerolog.ConsoleWriter{Out: os.Stderr})
 
-	log.Info().Msg("Command line utility to migrate a Shiori SQlite database from FTS4 to FTS5")
+	log.Info().Msg("Command line utility to migrate a Shiori SQLite database from FTS4 to FTS5")
 
 	databasePath := flag.String("path", "", "Path to the SQLite database file")
 	flag.Parse()
